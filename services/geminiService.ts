@@ -170,7 +170,7 @@ export const generateCemorPrompt = async (data: CemorFormData): Promise<string> 
 
   try {
     const response = await ai.models.generateContent({
-      model: "gemini-3-flash-preview",
+      model: "gemini-1.5-flash",
       contents: userPrompt,
       config: { systemInstruction, temperature: 0.5 },
     });
@@ -192,7 +192,7 @@ export const generateOffer = async (data: OfferFormData): Promise<string> => {
 
   try {
     const response = await ai.models.generateContent({
-      model: "gemini-3-flash-preview",
+      model: "gemini-1.5-flash",
       contents: userPrompt,
       config: { systemInstruction, temperature: 0.8 },
     });
@@ -213,7 +213,7 @@ export const generateEditorial = async (data: EditorialFormData): Promise<string
 
   try {
     const response = await ai.models.generateContent({
-      model: "gemini-3-flash-preview",
+      model: "gemini-1.5-flash",
       contents: userPrompt,
       config: { systemInstruction, temperature: 0.8 },
     });
