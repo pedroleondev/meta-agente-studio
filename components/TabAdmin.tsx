@@ -1,6 +1,5 @@
-
 import React, { useState, useEffect } from 'react';
-import { Save, RefreshCw, Key, FileText, AlertTriangle } from 'lucide-react';
+import { Save, RefreshCw, Key, FileText, AlertTriangle, Eye, EyeOff } from 'lucide-react';
 import { configService, SystemConfig } from '../services/configService';
 
 export const TabAdmin: React.FC = () => {
@@ -8,6 +7,7 @@ export const TabAdmin: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [visibleKeys, setVisibleKeys] = useState<Record<string, boolean>>({});
 
   const fetchConfigs = async () => {
     setLoading(true);
@@ -49,6 +49,15 @@ export const TabAdmin: React.FC = () => {
     }
   };
 
+  const toggleVisibility = (key: string) => {
+    setVisibleKeys(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const isSensitive = (key: string) => {
+    const lower = key.toLowerCase();
+    return lower.includes('key') || lower.includes('token') || lower.includes('secret');
+  };
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64 text-slate-400">
@@ -82,46 +91,68 @@ export const TabAdmin: React.FC = () => {
       )}
 
       <div className="grid gap-6">
-        {configs.map((config) => (
-          <div key={config.key} className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-            <div className="bg-slate-50 px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className={`p-2 rounded-lg ${config.key.includes('prompt') ? 'bg-blue-100 text-blue-600' : 'bg-purple-100 text-purple-600'}`}>
-                  <FileText size={18} />
+        {configs.map((config) => {
+          const sensitive = isSensitive(config.key);
+          const visible = visibleKeys[config.key];
+
+          return (
+            <div key={config.key} className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+              <div className="bg-slate-50 px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className={`p-2 rounded-lg ${config.key.includes('prompt') ? 'bg-blue-100 text-blue-600' : 'bg-purple-100 text-purple-600'}`}>
+                    {sensitive ? <Key size={18} /> : <FileText size={18} />}
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-slate-700 text-sm uppercase tracking-wider">{config.key.replace(/_/g, ' ')}</h3>
+                    <p className="text-xs text-slate-400">{config.description || 'Configuração do sistema'}</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-bold text-slate-700 text-sm uppercase tracking-wider">{config.key.replace(/_/g, ' ')}</h3>
-                  <p className="text-xs text-slate-400">{config.description || 'Configuração do sistema'}</p>
+                <div className="flex items-center gap-2">
+                  {sensitive && (
+                    <button
+                      onClick={() => toggleVisibility(config.key)}
+                      className="p-2 text-slate-400 hover:text-slate-600 transition-colors"
+                      title={visible ? "Ocultar" : "Mostrar"}
+                    >
+                      {visible ? <EyeOff size={16} /> : <Eye size={16} />}
+                    </button>
+                  )}
+                  <button
+                    onClick={() => handleSave(config.key, config.value)}
+                    disabled={saving === config.key}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
+                      saving === config.key 
+                        ? 'bg-slate-100 text-slate-400 cursor-wait' 
+                        : 'bg-[#4D55FF] text-white hover:bg-blue-700 shadow-sm hover:shadow-blue-200'
+                    }`}
+                  >
+                    {saving === config.key ? <RefreshCw className="animate-spin" size={14} /> : <Save size={14} />}
+                    SALVAR
+                  </button>
                 </div>
               </div>
-              <button
-                onClick={() => handleSave(config.key, config.value)}
-                disabled={saving === config.key}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
-                  saving === config.key 
-                    ? 'bg-slate-100 text-slate-400 cursor-wait' 
-                    : 'bg-[#4D55FF] text-white hover:bg-blue-700 shadow-sm hover:shadow-blue-200'
-                }`}
-              >
-                {saving === config.key ? <RefreshCw className="animate-spin" size={14} /> : <Save size={14} />}
-                SALVAR
-              </button>
+              
+              <div className="p-0">
+                {sensitive && !visible ? (
+                  <div className="w-full h-16 p-6 font-mono text-xs text-slate-400 bg-slate-50 flex items-center select-none">
+                    ••••••••••••••••••••••••••••••••••••••••••••••••••••
+                  </div>
+                ) : (
+                  <textarea
+                    value={config.value}
+                    onChange={(e) => setConfigs(prev => prev.map(c => c.key === config.key ? { ...c, value: e.target.value } : c))}
+                    className="w-full h-64 p-6 font-mono text-xs text-slate-600 resize-y focus:outline-none focus:bg-slate-50 transition-colors leading-relaxed"
+                    spellCheck={false}
+                  />
+                )}
+              </div>
+              <div className="bg-slate-50 px-6 py-2 border-t border-slate-100 text-[10px] text-slate-400 flex justify-between">
+                <span>Última atualização: {new Date(config.updated_at).toLocaleString()}</span>
+                <span>{config.value.length} caracteres</span>
+              </div>
             </div>
-            
-            <div className="p-0">
-              <textarea
-                value={config.value}
-                onChange={(e) => setConfigs(prev => prev.map(c => c.key === config.key ? { ...c, value: e.target.value } : c))}
-                className="w-full h-64 p-6 font-mono text-xs text-slate-600 resize-y focus:outline-none focus:bg-slate-50 transition-colors leading-relaxed"
-                spellCheck={false}
-              />
-            </div>
-            <div className="bg-slate-50 px-6 py-2 border-t border-slate-100 text-[10px] text-slate-400 flex justify-between">
-              <span>Última atualização: {new Date(config.updated_at).toLocaleString()}</span>
-              <span>{config.value.length} caracteres</span>
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
