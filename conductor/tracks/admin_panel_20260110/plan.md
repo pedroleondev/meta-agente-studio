@@ -10,7 +10,7 @@ Este plano foca na migração de configurações estáticas para dinâmicas e na
 - [x] **Task:** Conductor - User Manual Verification 'Fase 1: Infraestrutura e Banco de Dados' (Protocol in workflow.md) <!-- ad58851 -->
 
 ## Fase 2: Service Refactoring
-- [ ] **Task:** Criar um novo serviço `configService.ts` para buscar configurações do Supabase.
+- [x] **Task:** Criar um novo serviço `configService.ts` para buscar configurações do Supabase. <!-- 930ded2 -->
 - [ ] **Task:** Refatorar `geminiService.ts` para carregar `systemInstruction` dinamicamente.
 - [ ] **Task:** Implementar fallback (hardcoded) caso a busca no banco falhe.
 - [ ] **Task:** Conductor - User Manual Verification 'Fase 2: Service Refactoring' (Protocol in workflow.md)
