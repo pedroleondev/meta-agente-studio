@@ -161,7 +161,7 @@ export const generateCemorPrompt = async (data: CemorFormData): Promise<string> 
   });
 
   const model = genAI.getGenerativeModel({ 
-    model: "gemini-pro",
+    model: "gemini-2.5-flash",
     systemInstruction
   });
 
@@ -193,7 +193,7 @@ export const generateOffer = async (data: OfferFormData): Promise<string> => {
   });
 
   const model = genAI.getGenerativeModel({ 
-    model: "gemini-pro",
+    model: "gemini-2.5-flash",
     systemInstruction
   });
 
@@ -216,7 +216,7 @@ export const generateEditorial = async (data: EditorialFormData): Promise<string
   });
 
   const model = genAI.getGenerativeModel({ 
-    model: "gemini-pro",
+    model: "gemini-2.5-flash",
     systemInstruction
   });
 
