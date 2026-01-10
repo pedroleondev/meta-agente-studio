@@ -9,12 +9,12 @@ Este plano foca na migração de configurações estáticas para dinâmicas e na
 - [x] **Task:** Inserir os prompts atuais (CEMOR, Oferta, Editorial) como registros iniciais na tabela. <!-- f8c7355 -->
 - [x] **Task:** Conductor - User Manual Verification 'Fase 1: Infraestrutura e Banco de Dados' (Protocol in workflow.md) <!-- ad58851 -->
 
-## Fase 2: Service Refactoring
+## Fase 2: Service Refactoring [checkpoint: f4325be]
 - [x] **Task:** Criar um novo serviço `configService.ts` para buscar configurações do Supabase. <!-- 930ded2 -->
 - [x] **Task:** Refatorar `geminiService.ts` para carregar `systemInstruction` dinamicamente. <!-- 621d431 -->
 - [x] **Task:** Implementar fallback (hardcoded) caso a busca no banco falhe. <!-- 621d431 -->
 - [x] **Task:** Fix: Allow public read for system_configs (fix 406) and switch to gemini-1.5-flash (fix 403). <!-- 2d76918, b6b08a4 -->
-- [ ] **Task:** Conductor - User Manual Verification 'Fase 2: Service Refactoring' (Protocol in workflow.md)
+- [x] **Task:** Conductor - User Manual Verification 'Fase 2: Service Refactoring' (Protocol in workflow.md) <!-- f4325be -->
 
 ## Fase 3: Interface UI (Admin)
 - [ ] **Task:** Criar o componente `TabAdmin.tsx`.
