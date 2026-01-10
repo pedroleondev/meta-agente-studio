@@ -1,4 +1,3 @@
-
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { CemorFormData, OfferFormData, EditorialFormData } from "../types";
 import { configService } from "./configService";
@@ -124,9 +123,24 @@ const FALLBACK_PROMPTS = {
   `
 };
 
-// Inicialização centralizada utilizando a biblioteca oficial
-// process.env.API_KEY é mapeado pelo Vite
-const genAI = new GoogleGenerativeAI(process.env.API_KEY || '');
+/**
+ * Helper para inicializar o modelo Gemini com a chave de API dinâmica.
+ * Prioriza a chave do Supabase (system_configs) e faz fallback para a env var.
+ */
+const getGenAIModel = async (systemInstruction: string) => {
+  const dbKey = await configService.getConfig("gemini_api_key");
+  const apiKey = dbKey || process.env.API_KEY || '';
+  
+  if (!apiKey) {
+    console.warn("Nenhuma chave de API do Gemini encontrada (nem no DB, nem no .env).");
+  }
+
+  const genAI = new GoogleGenerativeAI(apiKey);
+  return genAI.getGenerativeModel({ 
+    model: "gemini-2.5-flash",
+    systemInstruction
+  });
+};
 
 /**
  * Helper para obter a instrução de sistema dinâmica com suporte a fallbacks e placeholders.
@@ -160,10 +174,7 @@ export const generateCemorPrompt = async (data: CemorFormData): Promise<string> 
     ENTRADAS: data.entradas.join(", ")
   });
 
-  const model = genAI.getGenerativeModel({ 
-    model: "gemini-2.5-flash",
-    systemInstruction
-  });
+  const model = await getGenAIModel(systemInstruction);
 
   const userPrompt = `
     Gere a infraestrutura de ativação para o agente:
@@ -192,10 +203,7 @@ export const generateOffer = async (data: OfferFormData): Promise<string> => {
     ENTREGAVEIS: data.entregaveis.join(", ")
   });
 
-  const model = genAI.getGenerativeModel({ 
-    model: "gemini-2.5-flash",
-    systemInstruction
-  });
+  const model = await getGenAIModel(systemInstruction);
 
   const userPrompt = `Gere a oferta para: ${data.nome}. Persona: ${data.persona}. Dor: ${data.dor}. Promessa: ${data.promessa}.`;
 
@@ -215,10 +223,7 @@ export const generateEditorial = async (data: EditorialFormData): Promise<string
     TOM: data.tom
   });
 
-  const model = genAI.getGenerativeModel({ 
-    model: "gemini-2.5-flash",
-    systemInstruction
-  });
+  const model = await getGenAIModel(systemInstruction);
 
   const userPrompt = `Gere as linhas editoriais: Keywords: ${data.keywords}. Persona: ${data.persona}. Redes: ${data.plataformas.join(', ')}.`;
 
