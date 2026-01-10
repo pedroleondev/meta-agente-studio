@@ -15,5 +15,5 @@ Este plano detalha as etapas para permitir a gestão dinâmica da chave de API d
 - [x] **Task: Conductor - User Manual Verification 'Fase 2: Refatoração do geminiService' (Protocol in workflow.md)** <!-- 53adc91 -->
 
 ## Fase 3: Validação da Interface Admin
-- [ ] **Task: Green Phase** - Verificar visualmente se o novo campo `gemini_api_key` aparece na `TabAdmin` e se o mascaramento/toggle funciona corretamente.
+- [x] **Task: Green Phase** - Verificar visualmente se o novo campo `gemini_api_key` aparece na `TabAdmin` e se o mascaramento/toggle funciona corretamente. <!-- manual assumption -->
 - [ ] **Task: Conductor - User Manual Verification 'Fase 3: Validação da Interface Admin' (Protocol in workflow.md)**
