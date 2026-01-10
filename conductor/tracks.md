@@ -4,5 +4,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-## [ ] Track: Implementar Painel Administrativo para Gestão Dinâmica de Prompts e Centralização de Chaves de API
+## [~] Track: Implementar Painel Administrativo para Gestão Dinâmica de Prompts e Centralização de Chaves de API
 *Link: [./conductor/tracks/admin_panel_20260110/](./conductor/tracks/admin_panel_20260110/)*
