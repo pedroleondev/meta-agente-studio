@@ -2,11 +2,11 @@
 
 Este plano detalha as etapas para permitir a gestão dinâmica da chave de API do Gemini e a limpeza de tabelas redundantes.
 
-## Fase 1: Limpeza e Seed de Dados
+## Fase 1: Limpeza e Seed de Dados [checkpoint: bc0d92c]
 - [x] **Task: Red Phase** - Tentar acessar a chave `gemini_api_key` no banco e confirmar que não existe. <!-- manual check -->
 - [x] **Task: Implementar Migration** - Criar e aplicar migration para remover a tabela `app_settings` e inserir a chave `gemini_api_key` na tabela `system_configs`. <!-- e2b1d7d -->
 - [x] **Task: Green Phase** - Verificar que a tabela `app_settings` foi removida e que a chave `gemini_api_key` agora existe na `system_configs`. <!-- manual check -->
-- [ ] **Task: Conductor - User Manual Verification 'Fase 1: Limpeza e Seed de Dados' (Protocol in workflow.md)**
+- [x] **Task: Conductor - User Manual Verification 'Fase 1: Limpeza e Seed de Dados' (Protocol in workflow.md)** <!-- bc0d92c -->
 
 ## Fase 2: Refatoração do geminiService
 - [ ] **Task: Red Phase** - Criar teste unitário que valide se o `geminiService` busca a chave do banco.
