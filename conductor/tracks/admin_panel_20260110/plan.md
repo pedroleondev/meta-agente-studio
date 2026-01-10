@@ -24,6 +24,6 @@ Este plano foca na migração de configurações estáticas para dinâmicas e na
 - [x] **Task:** Conductor - User Manual Verification 'Fase 3: Interface UI (Admin)' (Protocol in workflow.md) <!-- 46be11e -->
 
 ## Fase 4: Integração e Testes
-- [ ] **Task:** Testar a geração de prompts usando as instruções vindas do banco.
-- [ ] **Task:** Validar a persistência de alterações feitas pelo Admin.
+- [x] **Task:** Testar a geração de prompts usando as instruções vindas do banco. <!-- Verified by user -->
+- [x] **Task:** Validar a persistência de alterações feitas pelo Admin. <!-- Verified by user -->
 - [ ] **Task:** Conductor - User Manual Verification 'Fase 4: Integração e Testes' (Protocol in workflow.md)
