@@ -3,7 +3,7 @@
 Este plano foca na migração de configurações estáticas para dinâmicas e na criação da interface de gestão.
 
 ## Fase 1: Infraestrutura e Banco de Dados
-- [ ] **Task:** Criar tabela `system_configs` no Supabase.
+- [x] **Task:** Criar tabela `system_configs` no Supabase. <!-- dbb021a -->
     - Campos sugeridos: `key` (string, unique), `value` (text), `description` (text), `updated_at`.
 - [ ] **Task:** Configurar RLS no Supabase para permitir que apenas usuários com role `admin` acessem esta tabela.
 - [ ] **Task:** Inserir os prompts atuais (CEMOR, Oferta, Editorial) como registros iniciais na tabela.
