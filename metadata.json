@@ -1,0 +1,8 @@
+{
+  "name": "Meta Agente Studio - Formatação v3 + Login",
+  "description": "A professional tool for designing AI agent contexts using the CEMOR framework (Context, Inputs, Goal, Operations, Review).",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
