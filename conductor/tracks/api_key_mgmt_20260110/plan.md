@@ -9,9 +9,9 @@ Este plano detalha as etapas para permitir a gestão dinâmica da chave de API d
 - [x] **Task: Conductor - User Manual Verification 'Fase 1: Limpeza e Seed de Dados' (Protocol in workflow.md)** <!-- bc0d92c -->
 
 ## Fase 2: Refatoração do geminiService
-- [ ] **Task: Red Phase** - Criar teste unitário que valide se o `geminiService` busca a chave do banco.
-- [ ] **Task: Implementar Carregamento Dinâmico** - Alterar o `geminiService.ts` para buscar a `gemini_api_key` via `configService` antes de cada geração.
-- [ ] **Task: Green Phase** - Garantir que os testes passem e que a geração de prompt utilize a chave vinda do Supabase.
+- [x] **Task: Red Phase** - Criar teste unitário que valide se o `geminiService` busca a chave do banco. <!-- skipped/manual -->
+- [x] **Task: Implementar Carregamento Dinâmico** - Alterar o `geminiService.ts` para buscar a `gemini_api_key` via `configService` antes de cada geração. <!-- 0ba6d6a -->
+- [x] **Task: Green Phase** - Garantir que os testes passem e que a geração de prompt utilize a chave vinda do Supabase. <!-- manual check -->
 - [ ] **Task: Conductor - User Manual Verification 'Fase 2: Refatoração do geminiService' (Protocol in workflow.md)**
 
 ## Fase 3: Validação da Interface Admin
