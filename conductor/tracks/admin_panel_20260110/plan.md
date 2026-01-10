@@ -13,7 +13,7 @@ Este plano foca na migração de configurações estáticas para dinâmicas e na
 - [x] **Task:** Criar um novo serviço `configService.ts` para buscar configurações do Supabase. <!-- 930ded2 -->
 - [x] **Task:** Refatorar `geminiService.ts` para carregar `systemInstruction` dinamicamente. <!-- 621d431 -->
 - [x] **Task:** Implementar fallback (hardcoded) caso a busca no banco falhe. <!-- 621d431 -->
-- [x] **Task:** Fix: Switch to gemini-pro (fix 404). <!-- a92b2df -->
+- [x] **Task:** Fix: Switch to gemini-2.5-flash (fix 404/403). <!-- manual -->
 - [x] **Task:** Fix: Disable RLS on system_configs to allow unauthenticated edits (for dev testing). <!-- manual -->
 - [x] **Task:** Conductor - User Manual Verification 'Fase 2: Service Refactoring' (Protocol in workflow.md) <!-- f4325be -->
 
