@@ -58,7 +58,7 @@ export interface MetaPrompt {
   editorialOutput?: string;
 }
 
-export type TabId = 'cemor' | 'oferta' | 'editorial' | 'historico';
+export type TabId = 'cemor' | 'oferta' | 'editorial' | 'historico' | 'admin';
 
 export interface TabProps {
   isActive: boolean;

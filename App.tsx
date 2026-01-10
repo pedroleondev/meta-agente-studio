@@ -1,11 +1,11 @@
-
 import React, { useState, useEffect } from 'react';
 import { TabCemor } from './components/TabCemor';
 import { TabOferta } from './components/TabOferta';
 import { TabEditorial } from './components/TabEditorial';
 import { TabHistory } from './components/TabHistory';
+import { TabAdmin } from './components/TabAdmin';
 import { Login } from './components/Login';
-import { LayoutGrid, Megaphone, ListMusic, History, LogOut, User } from 'lucide-react';
+import { LayoutGrid, Megaphone, ListMusic, History, LogOut, User, Lock } from 'lucide-react';
 import { CemorFormData, OfferFormData, EditorialFormData, TabId, MetaPrompt } from './types';
 import { supabase } from './lib/supabase';
 
@@ -243,6 +243,9 @@ const App: React.FC = () => {
             <button onClick={() => setActiveTab('historico')} className={`flex items-center gap-2 px-3 md:px-4 py-2 rounded-xl text-xs font-bold transition-all uppercase tracking-wider ${activeTab === 'historico' ? 'bg-white text-[#4D55FF] shadow-sm ring-1 ring-slate-200' : 'text-slate-500 hover:text-slate-800'}`}>
               <History size={16} /> <span className="hidden lg:inline">4. Histórico</span>
             </button>
+            <button onClick={() => setActiveTab('admin')} className={`flex items-center gap-2 px-3 md:px-4 py-2 rounded-xl text-xs font-bold transition-all uppercase tracking-wider ${activeTab === 'admin' ? 'bg-white text-purple-600 shadow-sm ring-1 ring-slate-200' : 'text-slate-500 hover:text-slate-800'}`}>
+              <Lock size={16} /> <span className="hidden lg:inline">Admin</span>
+            </button>
           </nav>
 
           <div className="flex items-center gap-4">
@@ -289,6 +292,9 @@ const App: React.FC = () => {
             onToggleFavorite={handleToggleFavorite}
             onDelete={handleDeletePrompt}
           />
+        )}
+        {activeTab === 'admin' && (
+          <TabAdmin />
         )}
       </main>
 
