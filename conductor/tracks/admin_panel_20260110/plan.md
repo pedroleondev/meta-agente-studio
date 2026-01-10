@@ -19,7 +19,7 @@ Este plano foca na migração de configurações estáticas para dinâmicas e na
 ## Fase 3: Interface UI (Admin)
 - [x] **Task:** Criar o componente `TabAdmin.tsx`. <!-- b4aa9eb -->
 - [x] **Task:** Implementar formulário de edição para os Meta-Prompts. <!-- b4aa9eb -->
-- [ ] **Task:** Implementar formulário para gestão de Chaves de API (com visualização protegida/oculta).
+- [x] **Task:** Implementar formulário para gestão de Chaves de API (com visualização protegida/oculta). <!-- 9c30f70 -->
 - [ ] **Task:** Adicionar lógica de proteção na rota/aba de Admin (verificar permissão do usuário).
 - [ ] **Task:** Conductor - User Manual Verification 'Fase 3: Interface UI (Admin)' (Protocol in workflow.md)
 
