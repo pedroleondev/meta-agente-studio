@@ -1,4 +1,5 @@
-import { GoogleGenAI } from "@google/genai";
+
+import { GoogleGenerativeAI } from "@google/generative-ai";
 import { CemorFormData, OfferFormData, EditorialFormData } from "../types";
 import { configService } from "./configService";
 
@@ -123,8 +124,9 @@ const FALLBACK_PROMPTS = {
   `
 };
 
-// Inicialização centralizada utilizando a variável de ambiente obrigatória
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// Inicialização centralizada utilizando a biblioteca oficial
+// process.env.API_KEY é mapeado pelo Vite
+const genAI = new GoogleGenerativeAI(process.env.API_KEY || '');
 
 /**
  * Helper para obter a instrução de sistema dinâmica com suporte a fallbacks e placeholders.
@@ -158,6 +160,11 @@ export const generateCemorPrompt = async (data: CemorFormData): Promise<string> 
     ENTRADAS: data.entradas.join(", ")
   });
 
+  const model = genAI.getGenerativeModel({ 
+    model: "gemini-1.5-flash",
+    systemInstruction
+  });
+
   const userPrompt = `
     Gere a infraestrutura de ativação para o agente:
     Tema: ${data.tema}
@@ -169,14 +176,11 @@ export const generateCemorPrompt = async (data: CemorFormData): Promise<string> 
   `;
 
   try {
-    const response = await ai.models.generateContent({
-      model: "gemini-1.5-flash",
-      contents: userPrompt,
-      config: { systemInstruction, temperature: 0.5 },
-    });
-    return response.text || "Erro ao gerar.";
+    const result = await model.generateContent(userPrompt);
+    return result.response.text();
   } catch (error) {
-    throw new Error("Falha na comunicação.");
+    console.error("Gemini Error:", error);
+    throw new Error("Falha na comunicação com a IA.");
   }
 };
 
@@ -188,17 +192,19 @@ export const generateOffer = async (data: OfferFormData): Promise<string> => {
     ENTREGAVEIS: data.entregaveis.join(", ")
   });
 
+  const model = genAI.getGenerativeModel({ 
+    model: "gemini-1.5-flash",
+    systemInstruction
+  });
+
   const userPrompt = `Gere a oferta para: ${data.nome}. Persona: ${data.persona}. Dor: ${data.dor}. Promessa: ${data.promessa}.`;
 
   try {
-    const response = await ai.models.generateContent({
-      model: "gemini-1.5-flash",
-      contents: userPrompt,
-      config: { systemInstruction, temperature: 0.8 },
-    });
-    return response.text || "Erro ao gerar.";
+    const result = await model.generateContent(userPrompt);
+    return result.response.text();
   } catch (error) {
-    throw new Error("Falha na comunicação.");
+    console.error("Gemini Error:", error);
+    throw new Error("Falha na comunicação com a IA.");
   }
 };
 
@@ -209,16 +215,18 @@ export const generateEditorial = async (data: EditorialFormData): Promise<string
     TOM: data.tom
   });
 
+  const model = genAI.getGenerativeModel({ 
+    model: "gemini-1.5-flash",
+    systemInstruction
+  });
+
   const userPrompt = `Gere as linhas editoriais: Keywords: ${data.keywords}. Persona: ${data.persona}. Redes: ${data.plataformas.join(', ')}.`;
 
   try {
-    const response = await ai.models.generateContent({
-      model: "gemini-1.5-flash",
-      contents: userPrompt,
-      config: { systemInstruction, temperature: 0.8 },
-    });
-    return response.text || "Erro ao gerar.";
+    const result = await model.generateContent(userPrompt);
+    return result.response.text();
   } catch (error) {
-    throw new Error("Falha na comunicação.");
+    console.error("Gemini Error:", error);
+    throw new Error("Falha na comunicação com a IA.");
   }
 };
