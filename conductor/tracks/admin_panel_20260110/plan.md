@@ -2,12 +2,12 @@
 
 Este plano foca na migração de configurações estáticas para dinâmicas e na criação da interface de gestão.
 
-## Fase 1: Infraestrutura e Banco de Dados
+## Fase 1: Infraestrutura e Banco de Dados [checkpoint: ad58851]
 - [x] **Task:** Criar tabela `system_configs` no Supabase. <!-- dbb021a -->
     - Campos sugeridos: `key` (string, unique), `value` (text), `description` (text), `updated_at`.
 - [x] **Task:** Configurar RLS no Supabase para permitir que apenas usuários com role `admin` acessem esta tabela. <!-- 1140eda -->
 - [x] **Task:** Inserir os prompts atuais (CEMOR, Oferta, Editorial) como registros iniciais na tabela. <!-- f8c7355 -->
-- [ ] **Task:** Conductor - User Manual Verification 'Fase 1: Infraestrutura e Banco de Dados' (Protocol in workflow.md)
+- [x] **Task:** Conductor - User Manual Verification 'Fase 1: Infraestrutura e Banco de Dados' (Protocol in workflow.md) <!-- ad58851 -->
 
 ## Fase 2: Service Refactoring
 - [ ] **Task:** Criar um novo serviço `configService.ts` para buscar configurações do Supabase.
