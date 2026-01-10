@@ -1,0 +1,8 @@
+{
+  "track_id": "admin_panel_20260110",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-01-10T12:04:00Z",
+  "updated_at": "2026-01-10T12:04:00Z",
+  "description": "Implementar Painel Administrativo para Gestão Dinâmica de Prompts e Centralização de Chaves de API"
+}

@@ -1,0 +1,28 @@
+# Plano de Implementação: Painel Administrativo
+
+Este plano foca na migração de configurações estáticas para dinâmicas e na criação da interface de gestão.
+
+## Fase 1: Infraestrutura e Banco de Dados
+- [ ] **Task:** Criar tabela `system_configs` no Supabase.
+    - Campos sugeridos: `key` (string, unique), `value` (text), `description` (text), `updated_at`.
+- [ ] **Task:** Configurar RLS no Supabase para permitir que apenas usuários com role `admin` acessem esta tabela.
+- [ ] **Task:** Inserir os prompts atuais (CEMOR, Oferta, Editorial) como registros iniciais na tabela.
+- [ ] **Task:** Conductor - User Manual Verification 'Fase 1: Infraestrutura e Banco de Dados' (Protocol in workflow.md)
+
+## Fase 2: Service Refactoring
+- [ ] **Task:** Criar um novo serviço `configService.ts` para buscar configurações do Supabase.
+- [ ] **Task:** Refatorar `geminiService.ts` para carregar `systemInstruction` dinamicamente.
+- [ ] **Task:** Implementar fallback (hardcoded) caso a busca no banco falhe.
+- [ ] **Task:** Conductor - User Manual Verification 'Fase 2: Service Refactoring' (Protocol in workflow.md)
+
+## Fase 3: Interface UI (Admin)
+- [ ] **Task:** Criar o componente `TabAdmin.tsx`.
+- [ ] **Task:** Implementar formulário de edição para os Meta-Prompts.
+- [ ] **Task:** Implementar formulário para gestão de Chaves de API (com visualização protegida/oculta).
+- [ ] **Task:** Adicionar lógica de proteção na rota/aba de Admin (verificar permissão do usuário).
+- [ ] **Task:** Conductor - User Manual Verification 'Fase 3: Interface UI (Admin)' (Protocol in workflow.md)
+
+## Fase 4: Integração e Testes
+- [ ] **Task:** Testar a geração de prompts usando as instruções vindas do banco.
+- [ ] **Task:** Validar a persistência de alterações feitas pelo Admin.
+- [ ] **Task:** Conductor - User Manual Verification 'Fase 4: Integração e Testes' (Protocol in workflow.md)
