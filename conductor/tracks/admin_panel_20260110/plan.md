@@ -6,7 +6,7 @@ Este plano foca na migração de configurações estáticas para dinâmicas e na
 - [x] **Task:** Criar tabela `system_configs` no Supabase. <!-- dbb021a -->
     - Campos sugeridos: `key` (string, unique), `value` (text), `description` (text), `updated_at`.
 - [x] **Task:** Configurar RLS no Supabase para permitir que apenas usuários com role `admin` acessem esta tabela. <!-- 1140eda -->
-- [ ] **Task:** Inserir os prompts atuais (CEMOR, Oferta, Editorial) como registros iniciais na tabela.
+- [x] **Task:** Inserir os prompts atuais (CEMOR, Oferta, Editorial) como registros iniciais na tabela. <!-- f8c7355 -->
 - [ ] **Task:** Conductor - User Manual Verification 'Fase 1: Infraestrutura e Banco de Dados' (Protocol in workflow.md)
 
 ## Fase 2: Service Refactoring
