@@ -21,6 +21,7 @@ O Meta Agente Studio é a ponte essencial entre o ecossistema Meta Agente 360 e 
 *   **Painel Administrativo:** Interface dedicada para administradores gerenciarem as `systemInstructions` (Meta-Prompts) que alimentam os geradores CEMOR, Oferta e Editorial.
     *   **Migração:** Mover os prompts atualmente fixos no código para o Supabase.
     *   **Atualizações em Tempo Real:** Permitir o ajuste da lógica de geração sem necessidade de novo deploy.
+    *   **Gestão de Chaves:** Atualização dinâmica e segura da API Key do Gemini via interface.
 
 ### 3. Comunidade e Compartilhamento de Conhecimento (Nova Prioridade)
 *   **Biblioteca de Prompts:** Um espaço estilo marketplace onde usuários podem:

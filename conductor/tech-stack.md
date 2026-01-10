@@ -10,13 +10,13 @@
 ## Backend & Services (BaaS)
 *   **Database & Auth:** Supabase (`@supabase/supabase-js` ^2.45.4)
     *   *Role:* User authentication, persistent storage for prompts/history, and future admin configs.
-*   **AI Engine:** Google Gemini API (`@google/genai` ^1.34.0)
-    *   *Model:* `gemini-3-flash-preview` (Current standard)
+*   **AI Engine:** Google Gemini API (`@google/generative-ai`)
+    *   *Model:* `gemini-2.5-flash` (Padrão atual)
 
 ## Infrastructure & Deployment
 *   **Environment Management:** `.env` files (Local) vs. Environment Variables (Production/Container).
-*   **Critical Requirement (In Progress):** Centralized API Key Management.
-    *   Need a unified strategy to handle keys (Gemini/Supabase) across Local/Docker/VPS environments consistently.
+*   **Requisito Implementado:** Gestão Centralizada de Chaves de API.
+    *   As chaves são armazenadas no Supabase (`system_configs`) e carregadas dinamicamente.
     *   **Future Feature:** Admin Interface to rotate/update API keys and system prompts without code redeployment.
 
 ## Dev Tools
